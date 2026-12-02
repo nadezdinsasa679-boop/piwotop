@@ -42,7 +42,6 @@
     overflow: hidden;
   }
 
-  /* Декоративные круги-пузыри на фоне */
   .hero::before {
     content: '';
     position: absolute;
@@ -63,7 +62,6 @@
     background: linear-gradient(to bottom, transparent, var(--cream));
   }
 
-  /* Пивная кружка нарисована на CSS */
   .mug {
     width: 140px;
     height: 180px;
@@ -96,8 +94,7 @@
     box-shadow: 0 4px 0 #f0e6d2;
   }
 
-  .mug-foam::before,
-  .mug-foam::after {
+  .mug-foam::before, .mug-foam::after {
     content: '';
     position: absolute;
     background: #fff;
@@ -264,7 +261,6 @@
     box-shadow: 0 25px 60px rgba(245,166,35,0.3);
   }
 
-  /* Картинка-заглушка на CSS */
   .type-img {
     height: 220px;
     position: relative;
@@ -274,7 +270,6 @@
     overflow: hidden;
   }
 
-  /* Стакан, нарисованный на CSS */
   .glass {
     width: 90px;
     height: 150px;
@@ -312,7 +307,6 @@
     transform: rotate(-8deg);
   }
 
-  /* Цвета разных сортов */
   .lager     .glass-liquid { background: linear-gradient(to bottom, #f6c453, #e8a33a 60%, #d18a1f); }
   .ipa       .glass-liquid { background: linear-gradient(to bottom, #e8a83c, #c47b1c 55%, #9a5a10); }
   .stout     .glass-liquid { background: linear-gradient(to bottom, #3a2414, #1f1208 60%, #0d0804); }
@@ -320,7 +314,6 @@
   .lambic    .glass-liquid { background: linear-gradient(to bottom, #d4794a, #b3562c 60%, #8f3f1c); }
   .porter    .glass-liquid { background: linear-gradient(to bottom, #5a3420, #3a2113 60%, #24120a); }
 
-  /* Фон карточки под каждый сорт */
   .lager  .type-img { background: linear-gradient(135deg, #fff4d6, #ffe1a0); }
   .ipa    .type-img { background: linear-gradient(135deg, #ffe9c4, #f4c97a); }
   .stout  .type-img { background: linear-gradient(135deg, #d9c3a8, #b08d64); }
@@ -446,6 +439,216 @@
     color: var(--amber);
   }
 
+  /* ===== QUIZ SECTION ===== */
+  .quiz-section {
+    text-align: center;
+    padding: 6rem 2rem;
+    background: var(--cream);
+  }
+
+  .quiz-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--amber-light), var(--amber));
+    color: var(--dark);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 1.2rem 3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(245,166,35,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .quiz-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(245,166,35,0.6);
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 18, 11, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-content {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .modal-overlay.active .modal-content {
+    transform: scale(1);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--brown);
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .close-btn:hover { color: var(--amber); }
+
+  .modal-content h2 {
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+  }
+
+  .question {
+    margin-bottom: 1.5rem;
+  }
+
+  .question p {
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+    font-size: 1.05rem;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    background: #fff;
+    border: 2px solid #e0d5c0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .option:hover {
+    border-color: var(--amber);
+    background: #fffcf5;
+  }
+
+  .option input[type="radio"] {
+    margin-right: 0.8rem;
+    accent-color: var(--amber);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--amber), #d18a1f);
+    color: var(--dark);
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: transform 0.2s, opacity 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .submit-btn:hover { transform: scale(1.02); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ===== CERTIFICATE ===== */
+  .certificate {
+    background: #fffdf7;
+    border: 8px solid var(--amber);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 6px var(--brown);
+    margin-top: 1rem;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .cert-seal {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 0 15px rgba(245,166,35,0.6));
+  }
+
+  .certificate h3 {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    color: var(--brown);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .certificate h4 {
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    color: var(--dark);
+    margin: 0.5rem 0;
+    border-bottom: 2px dashed var(--amber);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+  }
+
+  .certificate p {
+    color: #5a4a3a;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .cert-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e0d5c0;
+    font-size: 0.85rem;
+    color: var(--brown);
+  }
+
   /* ===== FOOTER ===== */
   footer {
     background: var(--dark);
@@ -502,37 +705,31 @@
       <h3>Зарождение в Месопотамии</h3>
       <p>Древние шумеры случайно оставили зерно намокать — так родилось первое «пиво». Они даже посвятили богине Нинкаси гимн — древнейший рецепт пивоварения.</p>
     </div>
-
     <div class="timeline-item reveal">
       <div class="timeline-year">~3000 до н.э.</div>
       <h3>Египет фараонов</h3>
       <p>В Древнем Египте пиво варили в каждом доме. Строителям пирамид выдавали по 4 литра в день как паёк. Пиво было густым и питательным.</p>
     </div>
-
     <div class="timeline-item reveal">
       <div class="timeline-year">~500 до н.э.</div>
       <h3>Европа и кельты</h3>
       <p>Кельтские племена варили эль из ячменя. Римляне называли его «cervisia» и считали варварским напитком, предпочитая вино.</p>
     </div>
-
     <div class="timeline-item reveal">
       <div class="timeline-year">Средние века</div>
       <h3>Монастыри и пивоварни</h3>
       <p>Монахи стали главными пивоварами Европы. Они изобрели лагер, добавили хмель для консервации и открыли пивные традиции Бельгии и Германии.</p>
     </div>
-
     <div class="timeline-item reveal">
       <div class="timeline-year">1516</div>
       <h3>Закон о чистоте пива</h3>
       <p>Баварский герцог Вильгельм IV издал «Reinheitsgebot» — закон, разрешающий в пиве только воду, ячмень и хмель. Ему больше 500 лет!</p>
     </div>
-
     <div class="timeline-item reveal">
       <div class="timeline-year">XIX век</div>
       <h3>Промышленная революция</h3>
       <p>Луи Пастер открыл роль дрожжей, Карл фон Линде изобрёл холодильник — и пиво стало массовым. Появились лагеры светлого цвета.</p>
     </div>
-
     <div class="timeline-item reveal">
       <div class="timeline-year">Сегодня</div>
       <h3>Крафтовый бум</h3>
@@ -555,7 +752,6 @@
         <p>Самый популярный вид в мире. Низовое брожение, чистый солодовый вкус, лёгкая горчинка. Пильзнер, хеллес, бок — всё это лагеры.</p>
       </div>
     </div>
-
     <div class="type-card ipa reveal">
       <div class="type-img"><div class="glass"><div class="glass-liquid"></div></div></div>
       <div class="type-card-content">
@@ -564,7 +760,6 @@
         <p>India Pale Ale — плотный эль с яркой хмелевой горечью и ароматами цитруса, сосны, тропических фруктов. Любимец крафтовой революции.</p>
       </div>
     </div>
-
     <div class="type-card stout reveal">
       <div class="type-img"><div class="glass"><div class="glass-liquid"></div></div></div>
       <div class="type-card-content">
@@ -573,7 +768,6 @@
         <p>Тёмный, плотный, с нотами кофе, шоколада и жжёного солода. Ирландский сухой стаут — классика, имперский — для гурманов.</p>
       </div>
     </div>
-
     <div class="type-card weizen reveal">
       <div class="type-img"><div class="glass"><div class="glass-liquid"></div></div></div>
       <div class="type-card-content">
@@ -582,7 +776,6 @@
         <p>Немецкое пшеничное пиво с ароматом банана и гвоздики, мутное и освежающее. Подаётся в высоком бокале с долькой лимона.</p>
       </div>
     </div>
-
     <div class="type-card lambic reveal">
       <div class="type-img"><div class="glass"><div class="glass-liquid"></div></div></div>
       <div class="type-card-content">
@@ -591,7 +784,6 @@
         <p>Бельгийское спонтанное брожение. Пиво с дикими дрожжами, кислое, фруктовое. Гёз, крик, фрамбуаз — настоящая магия Бельгии.</p>
       </div>
     </div>
-
     <div class="type-card porter reveal">
       <div class="type-img"><div class="glass"><div class="glass-liquid"></div></div></div>
       <div class="type-card-content">
@@ -634,13 +826,95 @@
   </div>
 </div>
 
+<!-- ОПРОС -->
+<div class="quiz-section">
+  <h2 class="section-title reveal" style="margin-bottom: 1.5rem;">А ты точно <span>любитель пива?</span></h2>
+  <p class="section-subtitle reveal">Пройди короткий тест и получи официальный сертификат!</p>
+  <button class="quiz-btn reveal" onclick="openModal()">Пройти опрос 🍻</button>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ОПРОСА -->
+<div class="modal-overlay" id="quizModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">&times;</button>
+
+    <!-- Форма опроса -->
+    <div id="quizForm">
+      <h2>Опрос любителя пива</h2>
+      <form id="surveyForm">
+        <div class="question">
+          <p>1. Как давно вы пьете пиво?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q1" value="Новичок" required> Только начинаю (новичок)</label>
+            <label class="option"><input type="radio" name="q1" value="Любитель"> Уже пару лет</label>
+            <label class="option"><input type="radio" name="q1" value="Бывалый"> Больше 5 лет</label>
+            <label class="option"><input type="radio" name="q1" value="Ветеран"> Всю сознательную жизнь</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <p>2. Какое пиво чаще всего пьете?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q2" value="Лагер" required> Светлый лагер / пильзнер</label>
+            <label class="option"><input type="radio" name="q2" value="IPA"> Хмельной IPA</label>
+            <label class="option"><input type="radio" name="q2" value="Стаут"> Тёмный стаут / портер</label>
+            <label class="option"><input type="radio" name="q2" value="Вайцен"> Пшеничное / вайцен</label>
+            <label class="option"><input type="radio" name="q2" value="Ламбик"> Кислые сорта (ламбик)</label>
+            <label class="option"><input type="radio" name="q2" value="Крафт"> Всё подряд, лишь бы крафт!</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <p>3. Насколько сильно вы любите пить пиво?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q3" value="Просто пью" required> Нормально, иногда можно</label>
+            <label class="option"><input type="radio" name="q3" value="Люблю"> Люблю, особенно под хорошую закуску</label>
+            <label class="option"><input type="radio" name="q3" value="Фанат"> Фанат, знаю все сорта наизусть</label>
+            <label class="option"><input type="radio" name="q3" value="Душа"> Душа компании, без пива не то</label>
+          </div>
+        </div>
+
+        <div class="question">
+          <p>4. Как часто вы его пьете?</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q4" value="Редко" required> Только по праздникам</label>
+            <label class="option"><input type="radio" name="q4" value="По выходным"> По выходным (пятница — святое)</label>
+            <label class="option"><input type="radio" name="q4" value="Часто"> Пару раз в неделю</label>
+            <label class="option"><input type="radio" name="q4" value="Каждый день"> Каждый день (или почти)</label>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn" disabled>Получить сертификат</button>
+      </form>
+    </div>
+
+    <!-- Сертификат -->
+    <div id="certificateBox" style="display: none;">
+      <div class="certificate">
+        <div class="cert-seal">🏆</div>
+        <h3>Сертификат</h3>
+        <p>Настоящим подтверждается, что</p>
+        <h4 id="certTitle">Любитель пива</h4>
+        <p id="certText">успешно прошел тест на звание истинного ценителя пенного напитка!</p>
+        <div class="cert-stats">
+          <div>Стаж: <br><strong id="stat1">-</strong></div>
+          <div>Любимый сорт: <br><strong id="stat2">-</strong></div>
+          <div>Частота: <br><strong id="stat3">-</strong></div>
+        </div>
+      </div>
+      <button class="submit-btn" onclick="closeModal(); setTimeout(() => { document.getElementById('quizForm').style.display = 'block'; document.getElementById('certificateBox').style.display = 'none'; document.getElementById('surveyForm').reset(); document.getElementById('submitBtn').disabled = true; }, 300);" style="margin-top: 1.5rem;">Закрыть</button>
+    </div>
+
+  </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   Сделано с любовью к <span>пиву</span> 🍻 · <span id="year">2026</span>
 </footer>
 
 <script>
-  // Плавное появление при скролле
+  // Появление элементов
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -648,11 +922,65 @@
       }
     });
   }, { threshold: 0.15 });
-
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  // Автоматическая подстановка актуального года
+  // Год в подвале
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // === ЛОГИКА ОПРОСА ===
+  const modal = document.getElementById('quizModal');
+  const form = document.getElementById('surveyForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Открыть/закрыть окно
+  function openModal() {
+    modal.classList.add('active');
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+  }
+
+  // Закрытие по клику на фон
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // Активация кнопки отправки, когда все вопросы отвечены
+  form.addEventListener('change', () => {
+    const q1 = form.querySelector('input[name="q1"]:checked');
+    const q2 = form.querySelector('input[name="q2"]:checked');
+    const q3 = form.querySelector('input[name="q3"]:checked');
+    const q4 = form.querySelector('input[name="q4"]:checked');
+    submitBtn.disabled = !(q1 && q2 && q3 && q4);
+  });
+
+  // Обработка отправки
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const data = new FormData(form);
+    const q1 = data.get('q1');
+    const q2 = data.get('q2');
+    const q3 = data.get('q3');
+    const q4 = data.get('q4');
+
+    // Присвоение звания
+    let title = "Любитель пива";
+    if (q3 === 'Фанат' || q3 === 'Душа') title = "Пивной Гурман";
+    if (q4 === 'Каждый день') title = "Пивной Легенда";
+    if (q1 === 'Ветеран' && q4 === 'Каждый день') title = "Пивной Мастер";
+
+    // Заполнение сертификата
+    document.getElementById('certTitle').textContent = title;
+    document.getElementById('stat1').textContent = q1;
+    document.getElementById('stat2').textContent = q2;
+    document.getElementById('stat3').textContent = q4;
+
+    // Смена экранов
+    document.getElementById('quizForm').style.display = 'none';
+    document.getElementById('certificateBox').style.display = 'block';
+  });
 </script>
 
 </body>
